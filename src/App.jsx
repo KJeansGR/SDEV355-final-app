@@ -14,8 +14,12 @@ import { useAuthContext } from "./context/AuthProvider.jsx";
 import ProtectedDetails from "./pages/ProtectedDetails.jsx";
 
 export default function App() {
-    const {user} = useAuthContext();
+    const {user, setUser} = useAuthContext();
 
+
+    function handleSignOut(){
+        setUser(null);
+    }
     return (
         <>
             <h1 className="site-header">Campus Help Desk
@@ -24,7 +28,7 @@ export default function App() {
                 {user ? 
                     <>
                         <span className="nav-user">Signed in as {user}</span>
-                        <button className="link-button">Sign out</button>
+                        <button className="link-button" onClick={handleSignOut}>Sign out</button>
                     </>
                     :
                     <Link to={"/login"}>Login</Link>
