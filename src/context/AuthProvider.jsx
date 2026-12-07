@@ -4,7 +4,7 @@ import { createContext, useContext, useState } from "react";
 const authContext = createContext(null);
 
 export default function AuthProvider({children}){
-    const[user, setUser] = useState("Test User");
+    const[user, setUser] = useState();
 
     return( 
         <authContext.Provider value={

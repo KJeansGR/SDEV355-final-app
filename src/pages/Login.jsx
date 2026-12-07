@@ -8,10 +8,10 @@ export default function Login() {
     const{ formState: {errors, isSubmitting}, register, handleSubmit} = useForm({mode: "onTouched"}); 
     const [signInFailed, setSignInFailed] = useState({value: false, message: ""}); 
     const{setUser} = useAuthContext();
-    const navigate = useNavigate("/");
+    const navigate = useNavigate();
     
     async function onSubmit(formState){
-        console.log(formState);
+        setSignInFailed({ value: false, message: "" });
         try {
             const res = await signIn(formState.username, formState.password);
             if(res){
@@ -35,7 +35,7 @@ export default function Login() {
             { errors.username &&
                 <p className="error"> UserName is required</p>
             }
-            <label htmlFor="password"> Username </label>
+            <label htmlFor="password"> Password </label>
             <input type="password" {...register('password', {
 
                 required: "Password is required",
